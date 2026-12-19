@@ -25,12 +25,12 @@ def unidades_categoria(herramientas, bodega, categoria):
             total += unidades
     print(f'total de unidades disponibles es: {total}')
 
-def busqueda_precio(herramientas, bodega, precio_minimo, precio_maximo):
+def busqueda_precio(herramientas, bodega, p_min, p_max):
     resultado = []
     for codigo, info in bodega.items():
         precio = info[0]
         unidades = info[1]
-        if (precio_minimo <= precio <= precio_maximo) and (unidades != 0):
+        if (p_min <= precio <= p_max) and (unidades != 0):
             nombre = herramientas[codigo][0]
             resultado.append(f'{nombre}--{codigo}')
     if len(resultado) > 0:
@@ -131,16 +131,16 @@ while opcion != 6:
             valido = False
             while not valido:
                 try:
-                    precio_minimo = int(input("Ingrese el precio mínimo: \n"))
-                    precio_maximo = int(input("Ingrese el precio máximo: \n"))
+                    p_min = int(input("Ingrese el precio mínimo: \n"))
+                    p_max = int(input("Ingrese el precio máximo: \n"))
                     
-                    if precio_minimo < 0 or precio_maximo < 0 or precio_minimo > precio_maximo:
+                    if p_min < 0 or p_max < 0 or p_min > p_max:
                         print("El precio mínimo debe ser mayor o igual a cero y menor o igual al precio máximo")
                     else:
                         valido = True
                 except ValueError:
                     print("Debe ingresar valores enteros")
-            busqueda_precio(herramientas, bodega, precio_minimo, precio_maximo)
+            busqueda_precio(herramientas, bodega, p_min, p_max)
         case 3:
             continuar = "s"
             while continuar == "s":
